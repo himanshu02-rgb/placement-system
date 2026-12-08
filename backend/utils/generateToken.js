@@ -1,6 +1,7 @@
 // utils/generateToken.js
 
 const jwt = require('jsonwebtoken');
+const getCookieOptions = require('./cookieOptions');
 
 const generateToken = (res, userId) => {
   const token = jwt.sign({ id: userId }, process.env.JWT_SECRET, {
@@ -8,9 +9,7 @@ const generateToken = (res, userId) => {
   });
 
   res.cookie('jwt', token, {
-    httpOnly: true,
-    secure: process.env.NODE_ENV === 'production',
-    sameSite: 'strict',
+    ...getCookieOptions(),
     maxAge: 30 * 24 * 60 * 60 * 1000, // 30 days in milliseconds
   });
 };
