@@ -1,7 +1,7 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
-import './index.css';
+import './src/index.css';
 import App from './src/App.jsx';
 import { AuthProvider } from './src/context/AuthContext.jsx';
 
